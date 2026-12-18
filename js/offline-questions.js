@@ -1,0 +1,216 @@
+/**
+ * ============================================
+ * OFFLINE QUESTIONS (fallback only)
+ * ============================================
+ * These are only used when https://opentdb.com cannot be reached at all
+ * (no internet, API down, school network blocking it). The normal path is
+ * always the API - see Quiz.getQuestions().
+ *
+ * The objects copy the exact shape Open Trivia DB returns, so nothing else
+ * in the app has to change.
+ *
+ * Loaded as a normal script, so `OFFLINE_QUESTIONS` is a global array.
+ */
+
+const OFFLINE_QUESTIONS = [
+  {
+    type: 'multiple',
+    difficulty: 'easy',
+    category: 'General Knowledge',
+    question: 'What is the capital of France?',
+    correct_answer: 'Paris',
+    incorrect_answers: ['London', 'Berlin', 'Madrid'],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'easy',
+    category: 'General Knowledge',
+    question: 'How many days are there in a week?',
+    correct_answer: '7',
+    incorrect_answers: ['5', '6', '8'],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'easy',
+    category: 'Science: Nature',
+    question: 'Which planet is known as the Red Planet?',
+    correct_answer: 'Mars',
+    incorrect_answers: ['Venus', 'Jupiter', 'Mercury'],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'easy',
+    category: 'Science: Computers',
+    question: 'What does HTML stand for?',
+    correct_answer: 'HyperText Markup Language',
+    incorrect_answers: [
+      'Home Tool Markup Language',
+      'Hyperlinks and Text Markup Language',
+      'High Text Machine Language',
+    ],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'easy',
+    category: 'Science: Computers',
+    question: 'Which language is mainly used to style a web page?',
+    correct_answer: 'CSS',
+    incorrect_answers: ['SQL', 'PHP', 'JSON'],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'easy',
+    category: 'Geography',
+    question: 'Which ocean is the largest?',
+    correct_answer: 'Pacific Ocean',
+    incorrect_answers: ['Atlantic Ocean', 'Indian Ocean', 'Arctic Ocean'],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'easy',
+    category: 'Animals',
+    question: 'Which animal is known as the ship of the desert?',
+    correct_answer: 'Camel',
+    incorrect_answers: ['Horse', 'Donkey', 'Llama'],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'easy',
+    category: 'Entertainment: Music',
+    question: 'How many strings does a standard guitar have?',
+    correct_answer: '6',
+    incorrect_answers: ['4', '5', '7'],
+  },
+  {
+    type: 'boolean',
+    difficulty: 'easy',
+    category: 'Science: Computers',
+    question: 'JavaScript and Java are the same programming language.',
+    correct_answer: 'False',
+    incorrect_answers: ['True'],
+  },
+  {
+    type: 'boolean',
+    difficulty: 'easy',
+    category: 'General Knowledge',
+    question: 'The sun rises in the east.',
+    correct_answer: 'True',
+    incorrect_answers: ['False'],
+  },
+  {
+    type: 'boolean',
+    difficulty: 'easy',
+    category: 'Geography',
+    question: 'Cairo is the capital city of Egypt.',
+    correct_answer: 'True',
+    incorrect_answers: ['False'],
+  },
+  {
+    type: 'boolean',
+    difficulty: 'easy',
+    category: 'Science: Nature',
+    question: 'Water boils at 100 degrees Celsius at sea level.',
+    correct_answer: 'True',
+    incorrect_answers: ['False'],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'medium',
+    category: 'Science: Computers',
+    question: 'In JavaScript, which keyword creates a block-scoped variable?',
+    correct_answer: 'let',
+    incorrect_answers: ['var', 'define', 'dim'],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'medium',
+    category: 'Science: Computers',
+    question: 'What does the "O" in OOP stand for?',
+    correct_answer: 'Object',
+    incorrect_answers: ['Order', 'Operation', 'Output'],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'medium',
+    category: 'Geography',
+    question: 'Which country has the city of Alexandria on its coast?',
+    correct_answer: 'Egypt',
+    incorrect_answers: ['Greece', 'Tunisia', 'Lebanon'],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'medium',
+    category: 'History',
+    question: 'In which year did the Second World War end?',
+    correct_answer: '1945',
+    incorrect_answers: ['1939', '1941', '1950'],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'medium',
+    category: 'Science: Mathematics',
+    question: 'What is the square root of 144?',
+    correct_answer: '12',
+    incorrect_answers: ['11', '13', '14'],
+  },
+  {
+    type: 'boolean',
+    difficulty: 'medium',
+    category: 'Science: Computers',
+    question: 'In JavaScript, "===" compares both value and type.',
+    correct_answer: 'True',
+    incorrect_answers: ['False'],
+  },
+  {
+    type: 'boolean',
+    difficulty: 'medium',
+    category: 'General Knowledge',
+    question: 'The Great Wall of China is visible from the Moon with the naked eye.',
+    correct_answer: 'False',
+    incorrect_answers: ['True'],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'hard',
+    category: 'Science: Computers',
+    question: 'Which data structure works on a first-in, first-out basis?',
+    correct_answer: 'Queue',
+    incorrect_answers: ['Stack', 'Tree', 'Graph'],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'hard',
+    category: 'Science: Computers',
+    question: 'What is the time complexity of binary search on a sorted array?',
+    correct_answer: 'O(log n)',
+    incorrect_answers: ['O(n)', 'O(n log n)', 'O(1)'],
+  },
+  {
+    type: 'multiple',
+    difficulty: 'hard',
+    category: 'History',
+    question: 'Which ancient wonder stood in Alexandria, Egypt?',
+    correct_answer: 'The Lighthouse of Alexandria',
+    incorrect_answers: [
+      'The Hanging Gardens',
+      'The Colossus of Rhodes',
+      'The Statue of Zeus',
+    ],
+  },
+  {
+    type: 'boolean',
+    difficulty: 'hard',
+    category: 'Science: Mathematics',
+    question: 'Zero is an even number.',
+    correct_answer: 'True',
+    incorrect_answers: ['False'],
+  },
+  {
+    type: 'boolean',
+    difficulty: 'hard',
+    category: 'Science: Computers',
+    question: 'A class can inherit from more than one class in JavaScript.',
+    correct_answer: 'False',
+    incorrect_answers: ['True'],
+  },
+];
